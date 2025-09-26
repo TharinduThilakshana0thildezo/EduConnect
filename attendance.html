@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduConnect • Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar glass-blur">
+    <div class="brand"><div class="logo-mini">EC</div><span>EduConnect</span></div>
+    <nav class="nav-menu">
+      <a class="nav-link" href="dashboard.html">Home</a>
+      <a class="nav-link active" href="attendance.html">Attendance</a>
+      <a class="nav-link" href="grades.html">Grades</a>
+      <a class="nav-link" href="notices.html">Notices</a>
+      <a class="nav-link" href="events.html">Events</a>
+      <a class="nav-link" href="chat.html">Messages</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn pill primary" href="login.html" onclick="Auth.logout()">Logout</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <div class="section-head">
+      <h2>Student Attendance</h2>
+      <div class="legend">
+        <span class="dot present"></span> Present
+        <span class="dot absent"></span> Absent
+        <span class="dot late"></span> Late
+      </div>
+    </div>
+    <div id="calendar" class="calendar"></div>
+    <div id="monthlySummary" class="monthly-summary glass-card"></div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="Script/attendance.js"></script>
+</body>
+</html>
+
+

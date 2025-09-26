@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduConnect • Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar glass-blur">
+    <div class="brand"><div class="logo-mini">EC</div><span>EduConnect</span></div>
+    <nav class="nav-menu">
+      <a class="nav-link active" href="dashboard.html">Home</a>
+      <a class="nav-link" href="attendance.html">Attendance</a>
+      <a class="nav-link" href="grades.html">Grades</a>
+      <a class="nav-link" href="notices.html">Notices</a>
+      <a class="nav-link" href="events.html">Events</a>
+      <a class="nav-link" href="chat.html">Messages</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn pill primary" href="login.html" onclick="Auth.logout()">Logout</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <div class="hero glass-hero">
+      <div class="hero-text">
+        <h1>Best Online Education Expertise</h1>
+        <p>Stay connected with your school community. Track attendance, grades, and events in one beautiful dashboard.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="grades.html">View Grades</a>
+          <a class="btn ghost" href="chat.html">Messages</a>
+        </div>
+      </div>
+      <div class="hero-visual"></div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card glass-card">
+        <h3>Upcoming Events</h3>
+        <ul id="upcomingEvents" class="list"></ul>
+      </div>
+      <div class="card glass-card">
+        <h3>Attendance Status</h3>
+        <div id="attendanceSummary" class="stats"></div>
+      </div>
+      <div class="card glass-card">
+        <h3>Recent Notices</h3>
+        <ul id="recentNotices" class="list"></ul>
+      </div>
+      <div class="card glass-card shortcuts">
+        <h3>Shortcuts</h3>
+        <div class="shortcut-row">
+          <a href="grades.html" class="chip action">Grades</a>
+          <a href="chat.html" class="chip action">Messages</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="common.js"></script>
+  <script src="Script/dashboard.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduConnect • Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar glass-blur">
+    <div class="brand"><div class="logo-mini">EC</div><span>EduConnect</span></div>
+    <nav class="nav-menu">
+      <a class="nav-link" href="dashboard.html">Home</a>
+      <a class="nav-link" href="attendance.html">Attendance</a>
+      <a class="nav-link" href="grades.html">Grades</a>
+      <a class="nav-link" href="notices.html">Notices</a>
+      <a class="nav-link active" href="events.html">Events</a>
+      <a class="nav-link" href="chat.html">Messages</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn pill primary" href="login.html" onclick="Auth.logout()">Logout</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <div class="section-head"><h2>Events & Calendar</h2></div>
+    <div id="eventsCalendar" class="calendar"></div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="Script/events.js"></script>
+</body>
+</html>
+
+
