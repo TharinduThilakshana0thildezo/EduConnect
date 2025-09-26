@@ -27,33 +27,229 @@
   </header>
 
   <main>
-    <div class="section-head"><h2>Profile</h2></div>
-    <div class="grid-2">
-      <div class="glass-card">
-        <h3>Parent</h3>
-        <div class="form-grid">
-          <input type="text" placeholder="Full Name" />
-          <input type="text" placeholder="Linked Students" />
-          <select>
-            <option>Sinhala</option>
-            <option>Tamil</option>
-            <option selected>English</option>
-          </select>
-          <button class="btn success">Save</button>
+    <!-- Profile Header Card -->
+    <div class="profile-header glass-card">
+      <div class="cover-banner"></div>
+      <div class="profile-info">
+        <div class="avatar-section">
+          <div class="avatar-container">
+            <img id="profileAvatar" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iNTAiIGZpbGw9IiMwNWMxYTMiLz4KPHRleHQgeD0iNTAiIHk9IjU1IiBmb250LWZhbWlseT0iUG9wcGlucyIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5FUzwvdGV4dD4KPC9zdmc+" alt="Profile Avatar" />
+            <button class="edit-avatar-btn" onclick="document.getElementById('avatarInput').click()">
+              <span>📷</span>
+            </button>
+            <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
+          </div>
+          <div class="status-indicator">
+            <span class="status-dot online"></span>
+            <span>Online</span>
+          </div>
         </div>
-      </div>
-      <div class="glass-card">
-        <h3>Teacher</h3>
-        <div class="form-grid">
-          <input type="text" placeholder="Class" />
-          <input type="text" placeholder="Subject" />
-          <button class="btn success">Save</button>
+        <div class="profile-details">
+          <h1 id="userName">TT</h1>
+          <p class="user-role" id="userRole">Parent of Grade 8 Student</p>
+          <p class="user-tagline">Active Parent • 2 years with EduConnect</p>
+        </div>
+        <div class="profile-badges">
+          <span class="badge achievement">🏆 Active Parent</span>
+          <span class="badge achievement">⭐ Top Contributor</span>
+          <span class="badge achievement">📚 Regular User</span>
         </div>
       </div>
     </div>
+
+    <div class="profile-content">
+      <!-- Personal Information -->
+      <div class="glass-card profile-section">
+        <div class="section-header">
+          <h3>Personal Information</h3>
+          <button class="edit-btn" onclick="toggleEdit('personalInfo')">✏️ Edit</button>
+        </div>
+        <div class="form-grid" id="personalInfo">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" value="Tharindu Thilakshana" readonly />
+          </div>
+          <div class="input-group">
+            <label>Role</label>
+            <select disabled>
+              <option value="parent" selected>Parent</option>
+              <option value="teacher">Teacher</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Gender</label>
+            <select readonly>
+              <option value="male" selected>Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Date of Birth</label>
+            <input type="date" value="1985-06-15" readonly />
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" value="john.doe@email.com" readonly />
+          </div>
+          <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" value="+94 77 123 4567" readonly />
+          </div>
+          <div class="input-group full-width">
+            <label>Address</label>
+            <textarea readonly>123 Main Street, Colombo 03, Sri Lanka</textarea>
+          </div>
+          <div class="input-group">
+            <label>Language Preference</label>
+            <select readonly>
+              <option value="si">Sinhala</option>
+              <option value="ta">Tamil</option>
+              <option value="en" selected>English</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parent-Specific Details -->
+      <div class="glass-card profile-section" id="parentSection">
+        <div class="section-header">
+          <h3>Parent Details</h3>
+          <button class="add-btn" onclick="addStudent()">+ Add Student</button>
+        </div>
+        <div class="students-list" id="studentsList">
+          <div class="student-card">
+            <div class="student-info">
+              <h4>Sarah Doe</h4>
+              <p>Grade 8A • Admission: #2023001</p>
+            </div>
+            <button class="delete-btn" onclick="removeStudent(this)">🗑️</button>
+          </div>
+          <div class="student-card">
+            <div class="student-info">
+              <h4>Michael Doe</h4>
+              <p>Grade 6B • Admission: #2023002</p>
+            </div>
+            <button class="delete-btn" onclick="removeStudent(this)">🗑️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher-Specific Details -->
+      <div class="glass-card profile-section" id="teacherSection" style="display: none;">
+        <div class="section-header">
+          <h3>Teacher Details</h3>
+          <button class="edit-btn" onclick="toggleEdit('teacherInfo')">✏️ Edit</button>
+        </div>
+        <div class="form-grid" id="teacherInfo">
+          <div class="input-group">
+            <label>Subject Specialization</label>
+            <input type="text" value="Mathematics & Physics" readonly />
+          </div>
+          <div class="input-group">
+            <label>Classes Assigned</label>
+            <input type="text" value="Grade 10A, Grade 11B, Grade 12C" readonly />
+          </div>
+          <div class="input-group">
+            <label>Years of Experience</label>
+            <input type="number" value="8" readonly />
+          </div>
+          <div class="input-group full-width">
+            <label>Qualification Details</label>
+            <textarea readonly>BSc in Mathematics, University of Colombo
+MSc in Applied Mathematics, University of Peradeniya
+Teaching Certificate, National Institute of Education</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Settings -->
+      <div class="glass-card profile-section">
+        <div class="section-header">
+          <h3>Account Settings</h3>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Change Password</h4>
+              <p>Update your account password</p>
+            </div>
+            <button class="btn ghost" onclick="changePassword()">Change</button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Notification Preferences</h4>
+              <p>Manage what notifications you receive</p>
+            </div>
+            <button class="btn ghost" onclick="openNotifications()">Manage</button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Privacy & Security</h4>
+              <p>Control your privacy settings</p>
+            </div>
+            <button class="btn ghost" onclick="openPrivacy()">Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="profile-actions">
+      <button class="btn success glow" onclick="saveProfile()">
+        💾 Save Changes
+      </button>
+      <button class="btn ghost" onclick="Auth.logout(); window.location.href='login.html'">
+        🚪 Logout
+      </button>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal hidden">
+      <div class="modal-dialog glass-card">
+        <button class="modal-close" onclick="closeModal('notificationModal')">×</button>
+        <h3>Notification Preferences</h3>
+        <div class="notification-settings">
+          <label class="switch-row">
+            <span>Grades Updates</span>
+            <input type="checkbox" checked />
+          </label>
+          <label class="switch-row">
+            <span>Absence Alerts</span>
+            <input type="checkbox" checked />
+          </label>
+          <label class="switch-row">
+            <span>Event Reminders</span>
+            <input type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>Message Notifications</span>
+            <input type="checkbox" checked />
+          </label>
+        </div>
+        <button class="btn primary" onclick="closeModal('notificationModal')">Save</button>
+      </div>
+    </div>
+
+    <!-- Password Change Modal -->
+    <div id="passwordModal" class="modal hidden">
+      <div class="modal-dialog glass-card">
+        <button class="modal-close" onclick="closeModal('passwordModal')">×</button>
+        <h3>Change Password</h3>
+        <div class="form-grid">
+          <input type="password" placeholder="Current Password" />
+          <input type="password" placeholder="New Password" />
+          <input type="password" placeholder="Confirm New Password" />
+        </div>
+        <button class="btn primary" onclick="closeModal('passwordModal')">Update Password</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
   </main>
 
   <script src="common.js"></script>
+  <script src="Script/profile.js"></script>
 </body>
 </html>
 

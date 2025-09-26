@@ -12,18 +12,32 @@
       l.classList.add('active');
     }
   });
-  // Profile avatar top-right
+  // Settings and Profile icons top-right
   const right = document.querySelector('.nav-right');
-  if (right && !document.getElementById('avatarLink')) {
-    const a = document.createElement('a');
-    a.id = 'avatarLink';
-    a.href = 'profile.html';
-    a.title = 'Profile';
-    a.style.display = 'inline-flex';
-    a.style.alignItems = 'center';
-    a.style.gap = '8px';
-    a.innerHTML = '<span style="width:34px;height:34px;border-radius:50%;background:white;display:inline-block;box-shadow:0 6px 16px rgba(0,0,0,.1);"></span>';
-    right.prepend(a);
+  if (right && !document.getElementById('settingsLink')) {
+    // Settings icon
+    const settingsLink = document.createElement('a');
+    settingsLink.id = 'settingsLink';
+    settingsLink.href = 'settings.html';
+    settingsLink.title = 'Settings';
+    settingsLink.style.display = 'inline-flex';
+    settingsLink.style.alignItems = 'center';
+    settingsLink.style.gap = '8px';
+    settingsLink.style.marginRight = '8px';
+    settingsLink.innerHTML = '<span style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.8);display:inline-block;box-shadow:0 6px 16px rgba(0,0,0,.1);color:#666;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;transition:all 0.2s;">⚙️</span>';
+    right.prepend(settingsLink);
+    
+    // Profile avatar
+    const profileLink = document.createElement('a');
+    profileLink.id = 'avatarLink';
+    profileLink.href = 'profile.html';
+    profileLink.title = 'Profile';
+    profileLink.style.display = 'inline-flex';
+    profileLink.style.alignItems = 'center';
+    profileLink.style.gap = '8px';
+    profileLink.style.marginRight = '8px';
+    profileLink.innerHTML = '<span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg, #05c1a3, #6fd3ff);display:inline-block;box-shadow:0 6px 16px rgba(0,0,0,.1);color:white;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;">EC</span>';
+    right.prepend(profileLink);
   }
 })();
 

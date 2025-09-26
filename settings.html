@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduConnect • Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar glass-blur">
+    <div class="brand"><div class="logo-mini">EC</div><span>EduConnect</span></div>
+    <nav class="nav-menu">
+      <a class="nav-link" href="dashboard.html">Home</a>
+      <a class="nav-link" href="attendance.html">Attendance</a>
+      <a class="nav-link" href="grades.html">Grades</a>
+      <a class="nav-link" href="notices.html">Notices</a>
+      <a class="nav-link" href="events.html">Events</a>
+      <a class="nav-link" href="chat.html">Messages</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn pill primary" href="login.html" onclick="Auth.logout()">Logout</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <div class="section-head">
+      <h2>Settings & Preferences</h2>
+      <p>Customize your EduConnect experience</p>
+    </div>
+
+    <div class="settings-container">
+      <!-- Account Settings -->
+      <div class="glass-card settings-section">
+        <div class="section-header">
+          <h3>🔐 Account Settings</h3>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Change Password</h4>
+              <p>Update your account password for security</p>
+            </div>
+            <button class="btn ghost" onclick="openPasswordModal()">Change</button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Email Address</h4>
+              <p>Update your primary email address</p>
+            </div>
+            <button class="btn ghost" onclick="openEmailModal()">Update</button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Phone Number</h4>
+              <p>Update your contact phone number</p>
+            </div>
+            <button class="btn ghost" onclick="openPhoneModal()">Update</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Settings -->
+      <div class="glass-card settings-section">
+        <div class="section-header">
+          <h3>🔔 Notification Preferences</h3>
+        </div>
+        <div class="notification-settings">
+          <label class="switch-row">
+            <span>Grades Updates</span>
+            <input type="checkbox" id="gradesNotify" checked />
+          </label>
+          <label class="switch-row">
+            <span>Absence Alerts</span>
+            <input type="checkbox" id="absenceNotify" checked />
+          </label>
+          <label class="switch-row">
+            <span>Event Reminders</span>
+            <input type="checkbox" id="eventNotify" />
+          </label>
+          <label class="switch-row">
+            <span>Message Notifications</span>
+            <input type="checkbox" id="messageNotify" checked />
+          </label>
+          <label class="switch-row">
+            <span>Fee Payment Reminders</span>
+            <input type="checkbox" id="feeNotify" checked />
+          </label>
+          <label class="switch-row">
+            <span>Exam Notifications</span>
+            <input type="checkbox" id="examNotify" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Language & Region -->
+      <div class="glass-card settings-section">
+        <div class="section-header">
+          <h3>🌐 Language & Region</h3>
+        </div>
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Primary Language</label>
+            <select id="languageSelect">
+              <option value="en" selected>English</option>
+              <option value="si">සිංහල (Sinhala)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Date Format</label>
+            <select id="dateFormat">
+              <option value="dd/mm/yyyy" selected>DD/MM/YYYY</option>
+              <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+              <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Time Format</label>
+            <select id="timeFormat">
+              <option value="12h" selected>12 Hour (AM/PM)</option>
+              <option value="24h">24 Hour</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Timezone</label>
+            <select id="timezone">
+              <option value="Asia/Colombo" selected>Asia/Colombo (UTC+5:30)</option>
+              <option value="UTC">UTC (UTC+0)</option>
+              <option value="America/New_York">America/New_York (UTC-5)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy & Security -->
+      <div class="glass-card settings-section">
+        <div class="section-header">
+          <h3>🔒 Privacy & Security</h3>
+        </div>
+        <div class="privacy-settings">
+          <label class="switch-row">
+            <span>Profile Visibility</span>
+            <input type="checkbox" id="profileVisible" checked />
+          </label>
+          <label class="switch-row">
+            <span>Data Analytics</span>
+            <input type="checkbox" id="dataAnalytics" />
+          </label>
+          <label class="switch-row">
+            <span>Marketing Communications</span>
+            <input type="checkbox" id="marketing" />
+          </label>
+          <label class="switch-row">
+            <span>Two-Factor Authentication</span>
+            <input type="checkbox" id="twoFactor" />
+          </label>
+        </div>
+        <div class="privacy-actions">
+          <button class="btn ghost" onclick="downloadData()">📥 Download My Data</button>
+          <button class="btn ghost" onclick="deleteAccount()">🗑️ Delete Account</button>
+        </div>
+      </div>
+
+      <!-- Display Settings -->
+      <div class="glass-card settings-section">
+        <div class="section-header">
+          <h3>🎨 Display Settings</h3>
+        </div>
+        <div class="display-settings">
+          <label class="switch-row">
+            <span>Dark Mode</span>
+            <input type="checkbox" id="darkMode" />
+          </label>
+          <label class="switch-row">
+            <span>Compact View</span>
+            <input type="checkbox" id="compactView" />
+          </label>
+          <label class="switch-row">
+            <span>Animations</span>
+            <input type="checkbox" id="animations" checked />
+          </label>
+        </div>
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Font Size</label>
+            <select id="fontSize">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Theme Color</label>
+            <select id="themeColor">
+              <option value="default" selected>Default (Green & Blue)</option>
+              <option value="purple">Purple & Pink</option>
+              <option value="orange">Orange & Yellow</option>
+              <option value="blue">Blue & Cyan</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- About & Support -->
+      <div class="glass-card settings-section">
+        <div class="section-header">
+          <h3>ℹ️ About & Support</h3>
+        </div>
+        <div class="about-info">
+          <div class="info-item">
+            <span class="info-label">App Version:</span>
+            <span class="info-value">1.0.0</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Last Updated:</span>
+            <span class="info-value">October 2024</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Account Created:</span>
+            <span class="info-value">January 2023</span>
+          </div>
+        </div>
+        <div class="support-actions">
+          <button class="btn ghost" onclick="openHelp()">❓ Help Center</button>
+          <button class="btn ghost" onclick="contactSupport()">📞 Contact Support</button>
+          <button class="btn ghost" onclick="openFeedback()">💬 Send Feedback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="settings-actions">
+      <button class="btn success glow" onclick="saveSettings()">
+        💾 Save All Settings
+      </button>
+      <button class="btn ghost" onclick="resetSettings()">
+        🔄 Reset to Default
+      </button>
+    </div>
+
+    <!-- Password Change Modal -->
+    <div id="passwordModal" class="modal hidden">
+      <div class="modal-dialog glass-card">
+        <button class="modal-close" onclick="closeModal('passwordModal')">×</button>
+        <h3>Change Password</h3>
+        <div class="form-grid">
+          <input type="password" placeholder="Current Password" />
+          <input type="password" placeholder="New Password" />
+          <input type="password" placeholder="Confirm New Password" />
+        </div>
+        <button class="btn primary" onclick="updatePassword()">Update Password</button>
+      </div>
+    </div>
+
+    <!-- Email Update Modal -->
+    <div id="emailModal" class="modal hidden">
+      <div class="modal-dialog glass-card">
+        <button class="modal-close" onclick="closeModal('emailModal')">×</button>
+        <h3>Update Email Address</h3>
+        <div class="form-grid">
+          <input type="email" placeholder="New Email Address" />
+          <input type="email" placeholder="Confirm Email Address" />
+        </div>
+        <button class="btn primary" onclick="updateEmail()">Update Email</button>
+      </div>
+    </div>
+
+    <!-- Phone Update Modal -->
+    <div id="phoneModal" class="modal hidden">
+      <div class="modal-dialog glass-card">
+        <button class="modal-close" onclick="closeModal('phoneModal')">×</button>
+        <h3>Update Phone Number</h3>
+        <div class="form-grid">
+          <input type="tel" placeholder="New Phone Number" />
+          <input type="tel" placeholder="Confirm Phone Number" />
+        </div>
+        <button class="btn primary" onclick="updatePhone()">Update Phone</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="Script/settings.js"></script>
+</body>
+</html>
